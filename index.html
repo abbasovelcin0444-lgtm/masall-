@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#d8ebde" />
+  <title>Qobustan — Village Life</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main id="game" aria-label="Qobustan village life game">
+    <canvas id="scene" tabindex="0" aria-label="3D village game world"></canvas>
+    <div class="topbar">
+      <div class="brand"><span class="brand-mark">Q</span><span><b>Qobustan</b><small>VILLAGE LIFE</small></span></div>
+      <div class="world-status"><span class="live-dot" id="live-dot"></span><span id="connection-label">Connecting</span><span class="status-divider"></span><span id="room-label">Solo view</span></div>
+      <button class="icon-button" id="sound-button" aria-label="Toggle sound" title="Sound">♫</button>
+    </div>
+    <section class="location-card" aria-live="polite">
+      <span class="eyebrow" id="weather-label">AZERBAIJAN · QOBUSTAN</span>
+      <h1 id="location-name">Village square</h1>
+      <p id="location-detail">A quiet morning in the foothills</p>
+      <div class="weather-row"><span class="sun-icon">☼</span><span id="clock-label">10:24</span><span class="weather-sep">·</span><span>Clear skies</span></div>
+    </section>
+    <div class="player-card" id="player-card" hidden>
+      <button class="avatar-dot" id="player-list-toggle" aria-label="Show players" aria-expanded="false">🙂</button><span><b id="player-name">Resident</b><small id="player-count">1 in village</small></span>
+      <button id="copy-code" class="code-chip" title="Copy room code">—</button>
+    </div>
+    <section class="prompt" id="prompt" hidden><span class="keycap" id="prompt-key">E</span><span id="prompt-text">Interact</span></section>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="wallet" id="wallet" hidden><span class="wallet-icon">₼</span><b id="coins">120</b><span class="wallet-divider"></span><span>🥟 <b id="food-count">2</b></span><span>🍵 <b id="tea-count">1</b></span></div>
+    <div class="quick-actions" id="quick-actions" hidden>
+      <button data-target="work"><span>✦</span> Work</button>
+      <button data-target="food"><span>◈</span> Qutab</button>
+      <button data-target="tea"><span>◉</span> Tea</button>
+      <button data-target="grill"><span>♨</span> Grill</button>
+      <button data-target="eat"><span>◍</span> Eat</button>
+      <button data-target="drink"><span>◌</span> Sip tea</button>
+      <button data-action="domino"><span>▦</span> Domino</button>
+    </div>
+    <div class="drive-controls" id="drive-controls" hidden><button data-drive="reverse">Reverse</button><button data-drive="exit">Exit car <span>E</span></button></div>
+    <div class="mobile-controls" id="mobile-controls">
+      <div class="joystick" id="joystick" aria-label="Movement joystick"><div class="stick" id="stick"></div></div>
+      <div class="mobile-actions"><button id="jump-button">Jump</button><button id="interact-button" class="interact-mobile">E<br><small>ACT</small></button></div>
+    </div>
+    <div class="camera-hint" id="camera-hint">Drag to look around · WASD move · V free camera</div>
+    <div class="lobby-backdrop" id="lobby-backdrop">
+      <section class="lobby" aria-labelledby="lobby-title">
+        <div class="lobby-art"><div class="lobby-sun"></div><div class="lobby-mountain m1"></div><div class="lobby-mountain m2"></div><div class="lobby-house"><i></i></div><div class="lobby-tree t1"></div><div class="lobby-tree t2"></div><div class="lobby-road"></div><span class="lobby-art-caption">A village to call home</span></div>
+        <div class="lobby-body">
+          <span class="eyebrow">SALAM, WELCOME</span>
+          <h2 id="lobby-title">Find your place<br>in the village.</h2>
+          <p>Walk the mountain roads, share tea with friends, and make a home in Qobustan.</p>
+          <label for="name-input">Your village name</label>
+          <input id="name-input" maxlength="20" value="Guest" autocomplete="nickname" />
+          <div class="private-toggle"><input id="private-room" type="checkbox" /><label for="private-room">Invite-only room</label></div><div class="lobby-buttons"><button class="primary-button" id="create-button">Create a village <span>→</span></button><button class="secondary-button" id="match-button">Join a public room</button></div>
+          <div class="join-row"><input id="room-input" maxlength="6" placeholder="ROOM CODE" aria-label="Room code" /><button id="join-button">Join friends</button></div>
+          <div class="lobby-foot"><span class="live-dot" id="lobby-live-dot"></span><span id="lobby-status">Connecting to the village server…</span></div>
+        </div>
+      </section>
+    </div>
+    <section class="domino-panel" id="domino-panel" hidden aria-label="Domino table">
+      <div class="domino-head"><div><span class="eyebrow">TEA HOUSE · TABLE 01</span><h2>Dominoes</h2></div><button id="close-domino" aria-label="Close domino game">×</button></div>
+      <p id="domino-message">Join the table to play.</p><div class="domino-chain" id="domino-chain"></div>
+      <div class="domino-ends" id="domino-ends" hidden><button data-side="left">← Place left</button><button data-side="right">Place right →</button></div>
+      <div class="domino-hand" id="domino-hand"></div><div class="domino-tools" id="domino-tools" hidden><button id="domino-draw">Draw tile</button><button id="domino-pass">Pass turn</button></div><div class="domino-foot"><span id="domino-turn"></span><button class="primary-button" id="domino-join">Sit at table</button></div>
+    </section>
+    <div class="help-panel" id="help-panel" hidden><b>Village guide</b><span>WASD move</span><span>Shift run</span><span>Space jump</span><span>E interact</span><span>Drag camera</span><span>V free camera · R/F rise</span></div>
+    <button class="help-button" id="help-button" aria-label="Game controls">?</button>
+  </main>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>

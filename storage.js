@@ -1,0 +1,4 @@
+const DB_NAME='qobustan-local',STORE='settings';
+export function openStorage(){return new Promise(resolve=>{if(!('indexedDB'in window)){resolve(null);return;}const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE);req.onsuccess=()=>resolve(req.result);req.onerror=()=>resolve(null);});}
+export async function saveSetting(key,value){const db=await openStorage();if(!db)return;return new Promise(resolve=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(value,key);tx.oncomplete=()=>resolve();tx.onerror=()=>resolve();});}
+export async function readSetting(key,fallback){const db=await openStorage();if(!db)return fallback;return new Promise(resolve=>{const req=db.transaction(STORE).objectStore(STORE).get(key);req.onsuccess=()=>resolve(req.result??fallback);req.onerror=()=>resolve(fallback);});}

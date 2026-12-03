@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: azerbaijani-village-life
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MAX_ROOM_SIZE
+        value: "8"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: azerbaijani-village-data
+          property: connectionString
+
+databases:
+  - name: azerbaijani-village-data
+    plan: basic-256mb
+    databaseName: village_game
+    user: village_game
